@@ -1,0 +1,65 @@
+.image-slider-wrapper {
+  display: flex;
+   flex-direction: column;
+  align-items: center;
+  background-color: #d8dce2;
+  min-height: 70vh;
+  padding-top: 10px;
+ padding: 40px 0;
+  overflow: hidden;
+}
+.titleCarousel {
+  font-size: 3.2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  background: linear-gradient( 0deg, #020202, #c43b09);
+
+  /* Vendor prefix for gradient text */
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+
+ text-shadow: 2px 2px 5px rgba(82, 155, 54, 0.2); /* Optional for depth */
+}
+
+  
+.carousel {
+  width: 95vw;
+  overflow: hidden;
+  background-color: #1e272e;
+  padding: 30px 0;
+  border-radius: 8px;
+  box-shadow: 20px 35px 35px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.image-track {
+  display: flex;
+  width: fit-content;
+  animation: scroll 20s linear infinite;
+}
+
+.image-track img {
+  width: 200px;
+  height: 270px;
+  margin: 0 10px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid #a5b1c2;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

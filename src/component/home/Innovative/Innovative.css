@@ -1,0 +1,1989 @@
+/* ================================
+   Modern 3D Container
+================================= */
+.innovative-container {
+  position: relative;
+ 
+  padding: 2rem;
+  margin: 2rem auto;
+  max-width:100vw;
+  border-radius: 30px;
+  overflow: hidden;
+   transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+   
+}
+
+.innovative-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ================================
+   Animated Background Elements
+================================= */
+.bg-elements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+ .floating-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(10px);
+  animation: float 6s ease-in-out infinite;
+}  
+
+ .circle-1 {
+  width: 100px;
+  height: 100px;
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.circle-2 {
+  width: 150px;
+  height: 150px;
+  top: 60%;
+  right: 10%;
+  animation-delay: 2s;
+}
+
+.circle-3 {
+  width: 80px;
+  height: 80px;
+  bottom: 20%;
+  left: 20%;
+  animation-delay: 4s;
+} 
+
+.floating-triangle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation: rotate 8s linear infinite;
+}
+
+.triangle-1 {
+  border-left: 30px solid transparent;
+  border-right: 30px solid transparent;
+  border-bottom: 50px solid rgba(255, 255, 255, 0.1);
+  top: 30%;
+  right: 20%;
+  animation-delay: 1s;
+}
+
+.triangle-2 {
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 35px solid rgba(255, 255, 255, 0.08);
+  bottom: 30%;
+  right: 30%;
+  animation-delay: 3s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ================================
+   Header Section
+================================= */
+.header-section {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.header-badge {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.main-title {
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: rgb(9, 8, 8);
+}
+
+.title-word {
+  display: inline-block;
+  margin-right: 0.9rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.title-word:nth-child(1) { animation-delay: 0.2s; }
+.title-word:nth-child(2) { animation-delay: 0.4s; }
+.title-word:nth-child(3) { animation-delay: 0.6s; }
+
+.gradient-text {
+  background: linear-gradient(135deg, #d50808 0%, #581a1a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  font-size: 0.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 300;
+  animation: fadeInUp 0.8s ease-out 0.8s both;
+}
+
+/* ================================
+   Content Wrapper
+================================= */
+.content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+/* ================================
+   Image Gallery
+================================= */
+.image-gallery {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-stack {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.image-card {
+  position: relative;
+  border-radius: 25px;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.primary-card {
+  width: 250px;
+  height: 300px;
+  z-index: 2;
+  left: 120px;
+}
+
+.secondary-card {
+  position: absolute;
+  width: 300px;
+  height: 400px;
+  top: 50px;
+  left: -150px;
+ margin-top: -100px;
+   
+   margin-left: 10px;
+  z-index: 1;
+}
+
+.card-glow {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 27px;
+  opacity: 0.6;
+  filter: blur(20px);
+  z-index: -1;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.image-card:hover .card-image {
+  transform: scale(1.05);
+}
+
+.card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  padding: 2rem;
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+}
+
+.image-card:hover .card-overlay {
+  transform: translateY(0);
+}
+
+.overlay-content {
+  color: white;
+}
+
+.product-number {
+  font-size: 3rem;
+  font-weight: 800;
+  opacity: 0.3;
+  line-height: 1;
+}
+
+.product-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+/* ================================
+   Interactive Elements
+================================= */
+.interactive-elements {
+  position: absolute;
+  top: 0%;
+  left: 70%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.pulse-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  border: 2px solid;
+  border-radius: 50%;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+.pulse-ring-2 {
+  animation-delay: 1s;
+  width: 300px;
+  height: 300px;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.8; }
+}
+
+/* ================================
+   Product Carousel
+================================= */
+.product-carousel {
+  position: relative;
+}
+
+.carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  margin-top: -10px;
+}
+
+.carousel-header h3 {
+  font-size: 2rem;
+  font-weight: 1000;
+  color: rgb(255, 255, 255);
+  margin: 0;
+}
+
+.progress-indicator {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+.progress-bar {
+  width: 100px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  transition: all 0.6s ease;
+  border-radius: 1px;
+}
+
+/* ================================
+   Custom Splide Styles
+================================= */
+.custom-splide {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+   
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+ width: 100%;
+  height: 10%;
+}
+
+.custom-splide .splide__arrow {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(10, 10, 10, 0.2);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  margin-left: 60px;
+}
+
+.custom-splide .splide__arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.custom-splide .splide__arrow--prev {
+  left: -60px;
+  top: 50px;
+}
+
+.custom-splide .splide__arrow--next {
+  top:350px;
+  left: -60px;
+}
+
+.product-slide {
+  padding: 1rem;
+  border-radius: 15px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+    width: 100%;
+  height: 120%;
+  
+}
+
+.product-slide::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(253, 3, 3, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.product-slide:hover::before {
+  left: 100%;
+}
+
+.product-slide.active {
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.02);
+}
+
+.slide-number {
+  font-size:2rem;
+  font-weight: 800;
+  opacity: 0.4;
+  line-height: 0.9;
+  margin-bottom: 1rem;
+   margin-left: 20px;
+}
+
+.slide-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: white;
+  margin-bottom: 1rem;
+  margin-left: 20px;
+}
+
+.slide-description {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1;
+  margin-bottom: 1rem;
+  margin-left:20px;
+}
+
+.slide-indicator {
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+
+}
+
+.product-slide.active .slide-indicator {
+  width: 100px;
+  
+}
+
+/* ================================
+   Bottom Navigation
+================================= */
+.bottom-navigation {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  margin-top:3rem;
+}
+
+.nav-dots {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-dot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: currentColor;
+  transition: all 0.3s ease;
+}
+
+.nav-dot.active::before {
+  width: 6px;
+  height: 6px;
+}
+
+.nav-dot:hover {
+  transform: scale(1.2);
+}
+
+/* ================================
+   Animations
+================================= */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================================
+   Responsive Design
+================================= */
+@media (max-width: 1200px) {
+  .content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 5rem;
+    text-align: center;
+  }
+  
+  .primary-card {
+    width:200px;
+    height:250px;
+    left:-180px;
+    margin-top: 85px;
+  margin-left: -40px;    
+  }
+  
+  .secondary-card {
+    width: 250px;
+    height: 350px;
+    left: -450px;
+    margin-top: -20px;
+  }
+  
+.main-title {
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: rgb(9, 8, 8);
+}
+.title-word {
+  display: inline-block;
+  margin-right: 0.9rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+.slide-number {
+  font-size:2rem;
+  font-weight: 800;
+  opacity: 0.4;
+  line-height: 0.9;
+  margin-bottom: 1rem;
+   margin-left: 20px;
+}
+
+/* ================================
+   Custom Splide Styles
+================================= */
+.custom-splide {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+   
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+margin-left: 500px;
+ width: 50%;
+  height: 10%;
+   margin-top: -430px;
+}
+
+.custom-splide .splide__arrow {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(10, 10, 10, 0.2);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  margin-left: 60px;
+  
+}
+
+.custom-splide .splide__arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.custom-splide .splide__arrow--prev {
+  left: -60px;
+  top: 50px;
+}
+
+.custom-splide .splide__arrow--next {
+  top:350px;
+  left: -60px;
+}
+
+.product-slide {
+  padding: 1rem;
+  border-radius: 15px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+    width: 100%;
+  height: 120%;
+ 
+  
+}
+.slide-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: white;
+  margin-bottom: 1rem;
+  margin-left: 20px;
+}
+
+.slide-description {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1;
+  margin-bottom: 1rem;
+  margin-left:20px;
+}
+
+.slide-indicator {
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+
+}
+.product-carousel {
+  position: relative;
+}
+
+.carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  margin-top: -10px;
+}
+
+.carousel-header h3 {
+  font-size: 1.5rem;
+  font-weight: 1000;
+  color: rgb(255, 255, 255);
+  margin-top: -860px;
+  margin-left: 500px;
+}
+
+.progress-indicator {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 900;
+  
+}
+  
+}
+
+.progress-bar {
+  width: 100px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1px;
+  overflow: hidden;
+  
+}
+
+.progress-fill {
+  height: 100%;
+  transition: all 0.6s ease;
+  border-radius: 1px;
+ 
+
+}
+@media (max-width: 1000px) {
+  .content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+  
+  .primary-card {
+    width:180px;
+    height:220px;
+    left:-180px;
+    margin-top: 85px;
+  margin-left: -90px;    
+  }
+  
+  .secondary-card {
+    width: 250px;
+    height: 350px;
+    left: -450px;
+    margin-top: -20px;
+    margin-left: -40px;
+  }
+  
+.main-title {
+  font-size: clamp(2rem, 3.5vw, 4rem);
+  font-weight: 750;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: rgb(9, 8, 8);
+}
+.title-word {
+  display: inline-block;
+  margin-right: 0.9rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+.slide-number {
+  font-size:1rem;
+  font-weight: 600;
+  opacity: 0.4;
+  line-height: 0.9;
+  margin-bottom: 0.5rem;
+   margin-left: 10px;
+}
+
+/* ================================
+   Custom Splide Styles
+================================= */
+.custom-splide {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+   
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+margin-left: 500px;
+ width: 45%;
+  height: 5%;
+   margin-top: -430px;
+}
+
+.custom-splide .splide__arrow {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(10, 10, 10, 0.2);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  margin-left: 60px;
+  
+}
+
+.custom-splide .splide__arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.custom-splide .splide__arrow--prev {
+  left: -60px;
+  top: 50px;
+}
+
+.custom-splide .splide__arrow--next {
+  top:350px;
+  left: -60px;
+}
+
+.product-slide {
+  padding: 0.5rem;
+  border-radius: 15px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+    width: 100%;
+  height: 100%;
+ 
+  
+}
+.slide-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: white;
+  margin-bottom: 1rem;
+  margin-left: 20px;
+}
+
+.slide-description {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1;
+  margin-bottom: 1rem;
+  margin-left:20px;
+}
+
+.slide-indicator {
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+
+}
+.product-carousel {
+  position: relative;
+}
+
+.carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  margin-top: 70px;
+}
+
+.carousel-header h3 {
+  font-size: 1.5rem;
+  font-weight: 1000;
+  color: rgb(255, 255, 255);
+  margin-top: -860px;
+  margin-left: 500px;
+}
+
+.progress-indicator {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 900;
+   margin-top: -850px;
+   margin-right: 50px;
+  
+}
+  
+}
+
+.progress-bar {
+  width: 100px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1px;
+  overflow: hidden;
+ 
+  
+}
+
+.progress-fill {
+  height: 100%;
+  transition: all 0.6s ease;
+  border-radius: 1px;
+  
+ 
+
+}
+@media (max-width: 1200px) {
+  .content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 5rem;
+    text-align: center;
+  }
+  
+  .primary-card {
+    width:200px;
+    height:250px;
+    left:-180px;
+    margin-top: 85px;
+  margin-left: -40px;    
+  }
+  
+  .secondary-card {
+    width: 250px;
+    height: 350px;
+    left: -450px;
+    margin-top: -20px;
+  }
+  
+.main-title {
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: rgb(9, 8, 8);
+}
+.title-word {
+  display: inline-block;
+  margin-right: 0.9rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+.slide-number {
+  font-size:2rem;
+  font-weight: 800;
+  opacity: 0.4;
+  line-height: 0.9;
+  margin-bottom: 1rem;
+   margin-left: 20px;
+}
+
+/* ================================
+   Custom Splide Styles
+================================= */
+.custom-splide {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+   
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+margin-left: 500px;
+ width: 50%;
+  height: 10%;
+   margin-top: -430px;
+}
+
+.custom-splide .splide__arrow {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(10, 10, 10, 0.2);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  margin-left: 60px;
+  
+}
+
+.custom-splide .splide__arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.custom-splide .splide__arrow--prev {
+  left: -60px;
+  top: 50px;
+}
+
+.custom-splide .splide__arrow--next {
+  top:350px;
+  left: -60px;
+}
+
+.product-slide {
+  padding: 1rem;
+  border-radius: 15px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+    width: 100%;
+  height: 120%;
+ 
+  
+}
+.slide-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: white;
+  margin-bottom: 1rem;
+  margin-left: 20px;
+}
+
+.slide-description {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1;
+  margin-bottom: 1rem;
+  margin-left:20px;
+}
+
+.slide-indicator {
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+
+}
+.product-carousel {
+  position: relative;
+}
+
+.carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  margin-top: -10px;
+}
+
+.carousel-header h3 {
+  font-size: 1.5rem;
+  font-weight: 1000;
+  color: rgb(255, 255, 255);
+  margin-top: -860px;
+  margin-left: 500px;
+}
+
+.progress-indicator {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 900;
+  margin-top: -870px;
+  
+}
+  
+}
+
+.progress-bar {
+  width: 100px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1px;
+  overflow: hidden;
+  
+}
+
+.progress-fill {
+  height: 100%;
+  transition: all 0.6s ease;
+  border-radius: 1px;
+ 
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 1100px) {
+  .content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+  
+  .primary-card {
+    width:180px;
+    height:220px;
+    left:-180px;
+    margin-top: 125px;
+    margin-left: 100px;
+    
+  }
+  
+  .secondary-card {
+    width: 220px;
+    height: 350px;
+    left: -450px;
+    margin-top: -0px;
+    margin-left: 180px;
+  }
+  
+.main-title {
+  font-size: clamp(2rem, 3.5vw, 4rem);
+  font-weight: 750;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: rgb(9, 8, 8);
+}
+.title-word {
+  display: inline-block;
+  margin-right: 0.9rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+.slide-number {
+  font-size:1rem;
+  font-weight: 600;
+  opacity: 0.4;
+  line-height: 0.9;
+  margin-bottom: 0.5rem;
+   margin-left: 10px;
+}
+
+/* ================================
+   Custom Splide Styles
+================================= */
+.custom-splide {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+   
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+margin-left: 450px;
+ width: 45%;
+  height: 5%;
+   margin-top: -420px;
+}
+
+.custom-splide .splide__arrow {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(10, 10, 10, 0.2);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  margin-left: 60px;
+  
+}
+
+.custom-splide .splide__arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.custom-splide .splide__arrow--prev {
+  left: -60px;
+  top: 50px;
+}
+
+.custom-splide .splide__arrow--next {
+  top:350px;
+  left: -60px;
+}
+
+.product-slide {
+  padding: 0.5rem;
+  border-radius: 15px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+    width: 100%;
+  height: 100%;
+ 
+  
+}
+.slide-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: white;
+  margin-bottom: 1rem;
+  margin-left: 20px;
+}
+
+.slide-description {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1;
+  margin-bottom: 1rem;
+  margin-left:20px;
+}
+
+.slide-indicator {
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+
+}
+.product-carousel {
+  position: relative;
+}
+
+.carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  margin-top:50px;
+}
+
+.carousel-header h3 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: rgb(255, 255, 255);
+  margin-top: -860px;
+  margin-left: 420px;
+}
+
+.progress-indicator {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 400;
+   margin-top: -850px;
+   margin-right: 0px;
+  
+}
+  
+}
+
+.progress-bar {
+  width: 100px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1px;
+  overflow: hidden;
+ 
+  
+}
+
+.progress-fill {
+  height: 100%;
+  transition: all 0.6s ease;
+  border-radius: 1px;
+  
+ 
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 868px) {
+   .content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+  
+  .primary-card {
+    width:180px;
+    height:220px;
+    left:-180px;
+    margin-top: 125px;
+    margin-left: 200px;
+    
+  }
+  
+  .secondary-card {
+    width: 220px;
+    height: 350px;
+    left: -450px;
+    margin-top: -0px;
+    margin-left: 270px;
+  }
+  
+.main-title {
+  font-size: clamp(2rem, 3.5vw, 4rem);
+  font-weight: 750;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: rgb(9, 8, 8);
+}
+.title-word {
+  display: inline-block;
+  margin-right: 0.9rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+.slide-number {
+  font-size:1rem;
+  font-weight: 600;
+  opacity: 0.4;
+  line-height: 0.9;
+  margin-bottom: 0.5rem;
+   margin-left: 10px;
+}
+
+/* ================================
+   Custom Splide Styles
+================================= */
+.custom-splide {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+   
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+margin-left: 450px;
+ width: 35%;
+  height: 5%;
+   margin-top: -425px;
+}
+
+.custom-splide .splide__arrow {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(10, 10, 10, 0.2);
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  margin-left: 60px;
+  
+}
+
+.custom-splide .splide__arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.custom-splide .splide__arrow--prev {
+  left: -60px;
+  top: 50px;
+}
+
+.custom-splide .splide__arrow--next {
+  top:350px;
+  left: -60px;
+}
+
+.product-slide {
+  padding: 0.3rem;
+  border-radius: 15px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+    width: 100%;
+  height: 100%;
+ 
+  
+}
+.slide-title {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: white;
+  margin-bottom: 1rem;
+  margin-left: 20px;
+}
+
+.slide-description {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1;
+  margin-bottom: 1rem;
+  margin-left:20px;
+}
+
+.slide-indicator {
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+
+}
+.product-carousel {
+  position: relative;
+}
+
+.carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  margin-top:50px;
+}
+
+.carousel-header h3 {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: rgb(255, 255, 255);
+  margin-top: -860px;
+  margin-left: 420px;
+}
+
+.progress-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 300;
+   margin-top: -850px;
+   margin-right: 20px;
+  
+}
+  
+}
+
+.progress-bar {
+  width: 100px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1px;
+  overflow: hidden;
+ 
+  
+}
+
+.progress-fill {
+  height: 100%;
+  transition: all 0.6s ease;
+  border-radius: 1px;
+  
+ 
+
+}
+
+
+@media (max-width: 480px) {
+  .content-wrapper {
+    gap: 2rem;
+  }
+  
+  .primary-card {
+    width: 150px;
+    height: 250px;
+    display: flex;
+    margin-right: 50px;
+    margin-bottom: 20px;
+  }
+  
+  .secondary-card {
+      width: 200px;
+    height: 320px;
+    margin-top: -90px;
+    display: flex;
+   padding: 50x;
+
+  }
+  
+  .product-slide {
+    padding: 1.5rem;
+  }
+  
+  .slide-number {
+    font-size: 2rem;
+  }
+  
+  .slide-title {
+    font-size: 1.25rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 768px) {
+  .content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+  
+  .primary-card {
+    width:200px;
+    height:250px;
+    left:-180px;
+    margin-top: 95px;
+    margin-left: 180px;
+    
+  }
+  
+  .secondary-card {
+    width: 280px;
+    height: 380px;
+    left: -450px;
+    margin-top: -0px;
+    margin-left: 400px;
+  }
+  
+.main-title {
+  font-size: clamp(2rem, 3.5vw, 4rem);
+  font-weight: 750;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: rgb(9, 8, 8);
+}
+.title-word {
+  display: inline-block;
+  margin-right: 0.9rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+.slide-number {
+  font-size:1rem;
+  font-weight: 600;
+  opacity: 0.4;
+  line-height: 0.9;
+  margin-bottom: 0.5rem;
+   margin-left: 10px;
+}
+
+/* ================================
+   Custom Splide Styles
+================================= */
+.custom-splide {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+   
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+margin-left: 350px;
+ width: 40%;
+  height: 5%;
+   margin-top: -390px;
+}
+
+.custom-splide .splide__arrow {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px 390id rgba(10, 10, 10, 0.2);
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  backdrop-filt: blur(10px);
+  transition: all 0.3s ease;
+  margin-left: 60px;
+  
+}
+
+.custom-splide .splide__arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.custom-splide .splide__arrow--prev {
+  left: -60px;
+  top: 50px;
+}
+
+.custom-splide .splide__arrow--next {
+  top:350px;
+  left: -60px;
+}
+
+.product-slide {
+  padding: 0.3rem;
+  border-radius: 15px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+    width: 100%;
+  height: 100%;
+ 
+  
+}
+.slide-title {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: white;
+  margin-bottom: 1rem;
+  margin-left: 20px;
+}
+
+.slide-description {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1;
+  margin-bottom: 1rem;
+  margin-left:20px;
+}
+
+.slide-indicator {
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+
+}
+.product-carousel {
+  position: relative;
+}
+
+.carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  margin-top:50px;
+}
+
+.carousel-header h3 {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: rgb(255, 255, 255);
+  margin-top: -790px;
+  margin-left: 320px;
+}
+
+.progress-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 200;
+   margin-top: -790px;
+   margin-right: 40px;
+  
+}
+  
+}
+
+.progress-bar {
+  width: 100px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1px;
+  overflow: hidden;
+ 
+  
+}
+
+.progress-fill {
+  height: 100%;
+  transition: all 0.6s ease;
+  border-radius: 1px;
+  
+ 
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 480px) {
+ .content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+  
+  .primary-card {
+    width:150px;
+    height:180px;
+    left:-180px;
+    margin-top:5px;
+    margin-left: 360px;
+    
+  }
+  
+  .secondary-card {
+    width: 190px;
+    height: 250px;
+    left: -450px;
+    margin-top: -80px;
+    margin-left: 460px;
+  }
+  
+.main-title {
+  font-size: clamp(1.5rem, 3.5vw, 4rem);
+  font-weight: 750;
+  line-height: 1.1;
+  margin-bottom: 1.1rem;
+  color: rgb(9, 8, 8);
+}
+.title-word {
+  display: inline-block;
+  margin-right: 0.5rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+.slide-number {
+  font-size:1.5rem;
+  font-weight: 600;
+  opacity: 0.5;
+  line-height: 0.9;
+  margin-bottom: 0rem;
+   margin-right: 300px;
+  }
+
+/* ================================
+   Custom Splide Styles
+================================= */
+.custom-splide {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+   
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+ 
+ width: 65%;
+ height: 4%;
+  margin-top: -35px;
+  margin-left: -10px;
+ 
+ 
+ 
+ 
+}
+.custom-splide .splide__pagination {
+  margin-right: -30px;
+ }
+
+
+.custom-splide .splide__arrow {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(10, 10, 10, 0.2);
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  
+  
+}
+
+.custom-splide .splide__arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.custom-splide .splide__arrow--prev {
+  left: -60px;
+  top: 50px;
+}
+
+.custom-splide .splide__arrow--next {
+  top:350px;
+  left: -60px;
+}
+
+.product-slide {
+  padding: 0.3rem;
+  border-radius: 15px;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+    width: 100%;
+  height: 85%;
+
+
+ 
+  
+}
+.slide-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: white;
+  margin-bottom: 0.5rem;
+  margin-left: 20px;
+  margin-top: -10px;
+}
+
+.slide-description {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  margin-left:20px;
+}
+
+.slide-indicator {
+  width: 30px;
+  height: 3px;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+  
+}
+.product-carousel {
+  position: relative;
+}
+
+.carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+ 
+ 
+}
+
+.carousel-header h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: rgb(255, 255, 255);
+    margin-left: -0px;
+   margin-top: -80px;
+  margin-right: -200px;
+}
+
+ 
+
+.progress-indicator {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 900;
+  margin-right:200px;
+  margin-top: -80px;
+ 
+
+}
+ 
+
+ 
+
+.progress-bar {
+  width: 100px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1px;
+ 
+ 
+  
+}
+
+.progress-fill {
+  height: 100%;
+  transition: all 0.6s ease;
+  border-radius: 1px;
+    
+}
+}
+  

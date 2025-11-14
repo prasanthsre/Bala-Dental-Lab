@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Poppins:wght@400;500;600;700&display=swap');
+
+.custom-navbar {
+  font-family: 'Poppins', sans-serif;
+}
+.custom-navbar .navbar-brand {
+  font-weight: 600; /* Semi-bold for logo */
+}
+
+.custom-navbar .nav-link {
+  font-weight: 500; /* Medium for links */
+}
